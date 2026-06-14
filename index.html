@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f9c5d5">
+  <title>Happy Birthday - Trần Ngọc Huyền Trang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <main class="page-shell">
+    <section class="hero" id="hero">
+      <div class="floating-shapes" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <nav class="topbar" aria-label="Dieu khien trang">
+        <button class="icon-button" id="musicToggle" type="button" aria-label="Bật nhạc nền">
+          <span class="icon">♪</span>
+        </button>
+        <button class="icon-button" id="themeToggle" type="button" aria-label="Đổi giao diện">
+          <span class="icon">☾</span>
+        </button>
+        <button class="text-button" id="surpriseBtn" type="button">Bất ngờ</button>
+      </nav>
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">22 tuổi rực rỡ</p>
+          <h1>Chúc mừng sinh nhật<br>Trần Ngọc Huyền Trang</h1>
+          <p class="hero-note">
+            Chúc Trang một năm mới tuổi 22 thật xinh đẹp, bình an, gặp nhiều điều tử tế
+            và luôn có lý do để mỉm cười mỗi ngày.
+          </p>
+          <div class="hero-actions">
+            <button class="primary-button" id="openLetterBtn" type="button">Mở lời chúc</button>
+            <button class="ghost-button" id="photoModeBtn" type="button">Chế độ ảnh</button>
+          </div>
+        </div>
+
+        <div class="birthday-card" aria-label="Thiep sinh nhat">
+          <div class="portrait">
+            <div class="portrait-glow"></div>
+            <div class="monogram">T</div>
+          </div>
+          <div class="cake" aria-hidden="true">
+            <div class="flame" id="flame"></div>
+            <div class="candle"></div>
+            <div class="cake-top"></div>
+            <div class="cake-body"></div>
+            <div class="plate"></div>
+          </div>
+          <button class="mini-button" id="candleBtn" type="button">Thổi nến</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="wish-panel" aria-label="Cac loi chuc">
+      <div class="section-heading">
+        <p>Hộp lời chúc</p>
+        <h2>Chọn một điều đẹp gửi đến Trang</h2>
+      </div>
+      <div class="wish-box">
+        <button class="arrow-button" id="prevWish" type="button" aria-label="Lời chúc trước">‹</button>
+        <p id="wishText">Mong Trang luôn được yêu thương đúng cách và gặp những người làm ngày của bạn nhẹ nhàng hơn.</p>
+        <button class="arrow-button" id="nextWish" type="button" aria-label="Lời chúc tiếp theo">›</button>
+      </div>
+      <div class="wish-dots" id="wishDots" aria-hidden="true"></div>
+    </section>
+
+    <section class="memory-section" aria-label="Timeline sinh nhat">
+      <div class="section-heading">
+        <p>Ngày đặc biệt</p>
+        <h2>Một năm mới đáng mong chờ</h2>
+      </div>
+      <div class="timeline">
+        <button class="memory active" type="button" data-memory="Tuổi 22 là lúc Trang có thêm nhiều trải nghiệm mới, nhưng vẫn giữ được sự trong veo rất riêng.">
+          <span>01</span>
+          Bắt đầu
+        </button>
+        <button class="memory" type="button" data-memory="Hãy dành thời gian cho những điều làm Trang thấy mình đang sống thật vui và thật đúng với bản thân.">
+          <span>02</span>
+          Yêu mình
+        </button>
+        <button class="memory" type="button" data-memory="Mong những dự định trong năm nay của Trang đều có người đồng hành, có kết quả đẹp và có thật nhiều may mắn.">
+          <span>03</span>
+          Dự định
+        </button>
+      </div>
+      <p class="memory-display" id="memoryDisplay">
+        Tuổi 22 là lúc Trang có thêm nhiều trải nghiệm mới, nhưng vẫn giữ được sự trong veo rất riêng.
+      </p>
+    </section>
+
+    <section class="gift-section" aria-label="Hop qua tuong tac">
+      <div class="gift-copy">
+        <p class="eyebrow">Món quà nhỏ</p>
+        <h2>Chạm vào hộp quà để nhận một điều bất ngờ</h2>
+      </div>
+      <button class="gift-box" id="giftBox" type="button" aria-label="Mở hộp quà">
+        <span class="lid"></span>
+        <span class="ribbon"></span>
+        <span class="box"></span>
+      </button>
+      <p class="gift-message" id="giftMessage">Hộp quà vẫn đang đợi được mở.</p>
+    </section>
+  </main>
+
+  <dialog class="letter-modal" id="letterModal" aria-labelledby="letterTitle">
+    <form method="dialog">
+      <button class="close-button" type="submit" aria-label="Đóng thư">×</button>
+    </form>
+    <p class="eyebrow">Gửi Trang</p>
+    <h2 id="letterTitle">Chúc mừng sinh nhật Trần Ngọc Huyền Trang</h2>
+    <p>
+      Chúc Trang sinh nhật thật vui. Tuổi mới mong bạn có sức khỏe, có niềm tin,
+      có những ngày biết mình đang đi đúng hướng, và có thật nhiều khoảnh khắc
+      khiến sau này nhớ lại vẫn thấy ấm áp.
+    </p>
+    <p>
+      Năm 2004 đã đem đến thế giới một người bạn đáng quý. Hôm nay, hãy cứ
+      nhận hết những điều ngọt ngào dành cho mình nhé.
+    </p>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
